@@ -7,6 +7,7 @@ from app.routers import health
 from app.routers.auth import router as auth_router
 from app.routers.transactions import router as transactions_router
 from app.routers.users import router as users_router
+from app.routers.budgets import router as budgets_router
 
 app = FastAPI(
     title="FinanceFlow API",
@@ -39,5 +40,10 @@ app.include_router(
 
 app.include_router(
     users_router,
+    prefix=settings.api_prefix,
+)
+
+app.include_router(
+    budgets_router,
     prefix=settings.api_prefix,
 )

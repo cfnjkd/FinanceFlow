@@ -184,3 +184,48 @@ export function updateCurrentUser(data: {
     data
   );
 }
+export type Budget = {
+  id: string;
+  category: string;
+  monthly_limit: number;
+  amount_spent: number;
+  remaining: number;
+  percent_used: number;
+  is_over_budget: boolean;
+  created_at: string;
+};
+
+export function getBudgets() {
+  return apiClient.get<Budget[]>(
+    "/api/v1/budgets/"
+  );
+}
+
+export function createBudget(data: {
+  category: string;
+  monthly_limit: number;
+}) {
+  return apiClient.post<Budget>(
+    "/api/v1/budgets/",
+    data
+  );
+}
+
+export function updateBudget(
+  budgetId: string,
+  data: {
+    category: string;
+    monthly_limit: number;
+  }
+) {
+  return apiClient.put<Budget>(
+    `/api/v1/budgets/${budgetId}`,
+    data
+  );
+}
+
+export function deleteBudget(budgetId: string) {
+  return apiClient.delete(
+    `/api/v1/budgets/${budgetId}`
+  );
+}
