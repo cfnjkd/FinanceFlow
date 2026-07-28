@@ -5,9 +5,6 @@ import { getTransactions } from "../api/client";
 
 import {
   BarChart3,
-  TrendingUp,
-  TrendingDown,
-  DollarSign,
   PieChart,
   Calendar,
 } from "lucide-react";
