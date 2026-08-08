@@ -3,9 +3,11 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Wallet, LogIn } from 'lucide-react'
 
 import { loginUser } from '../api/client'
+import { useAuth } from '../context/AuthContext'
 
 export function LoginPage() {
   const navigate = useNavigate()
+  const { refreshUser } = useAuth()
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -20,6 +22,7 @@ export function LoginPage() {
     try {
       const response = await loginUser({ email, password })
       localStorage.setItem('token', response.access_token)
+      await refreshUser()
       navigate('/')
     } catch {
       setError('Invalid email or password')

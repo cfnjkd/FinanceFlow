@@ -11,6 +11,8 @@ import {
 
 import { useNavigate, useLocation } from "react-router-dom";
 
+import { useAuth } from "../../context/AuthContext";
+
 const menuItems = [
   {
     name: "Dashboard",
@@ -47,11 +49,20 @@ const menuItems = [
 export function Sidebar() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { user, loading, clearUser } = useAuth();
 
   const handleLogout = () => {
     localStorage.removeItem("token");
+    clearUser();
     navigate("/login");
   };
+
+  const displayName = loading
+    ? "Loading..."
+    : user?.full_name?.trim() ||
+      user?.username?.trim() ||
+      user?.email?.split("@")[0] ||
+      "User";
 
   return (
     <aside className="w-72 h-screen bg-[#111827] border-r border-slate-800 flex flex-col justify-between fixed left-0 top-0">
@@ -103,7 +114,7 @@ export function Sidebar() {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-white font-semibold">
-              Zuhair
+              {displayName}
             </h3>
 
             <p className="text-slate-400 text-sm">
